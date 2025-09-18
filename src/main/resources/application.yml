@@ -1,0 +1,43 @@
+server:
+  port: 8080
+
+spring:
+  redis:
+    host: localhost
+    port: 6379
+  datasource:
+    url: jdbc:h2:mem:tasksdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driverClassName: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+
+  mail:
+    host: smtp.example.com # адрес SMTP сервера почты
+    port: 587
+    username: your-smtp-user # твои реальные учётные данные почты, с которой будут уходить уведомления.
+    password: your-smtp-password # твои реальные учётные данные почты, с которой будут уходить уведомления.
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls.enable: true
+
+app:
+  notify:
+    email: you@example.com # почта, на которую будут приходить уведомления.
+  security:
+    user: user # логин и пароль для доступа к защищённым эндпоинтам
+    password: password # логин и пароль для доступа к защищённым эндпоинтам
+
+
+logging:
+  level:
+    root: INFO
+    com.example.testtask: DEBUG
+
+spring.h2.console.enabled: true
+spring.h2.console.path: /h2-console
